@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node scripts/controleer-maat.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "controleer": "node scripts/controleer-maat.mjs"
+    "controleer": "node scripts/controleer-maat.mjs",
+    "voorbeeld": "node scripts/bouw-voorbeeld.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
