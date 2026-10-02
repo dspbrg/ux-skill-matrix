@@ -1,8 +1,8 @@
 # Houdt het Supabase-project wakker.
 #
 # Een gratis project pauzeert na zeven dagen zonder verkeer, en bij het
-# herstellen kwam de database een keer leeg terug. Deze taak doet elke drie
-# dagen één aanroep — genoeg om de teller terug te zetten.
+# herstellen kwam de database een keer leeg terug. Deze taak doet elke dag
+# één aanroep om de teller terug te zetten.
 #
 # Hij roept get_participant aan met een token dat niet bestaat, en verwacht
 # 'invalid_token' terug. Dat lijkt omslachtig, maar het is met opzet:
@@ -21,8 +21,12 @@ name: Supabase wakker houden
 
 on:
   schedule:
-    - cron: '17 6 */3 * *'   # elke drie dagen, 6:17 UTC — niet op het hele uur,
-                             # want daar staat de rij bij GitHub het langst
+    # Elke dag, niet elke drie: met */3 ging het project tussen 28 september en
+    # 1 oktober toch op pauze, minder dan drie dagen na een geslaagde ping. Wat
+    # Supabase als activiteit telt weten we niet; dagelijks geeft zes runs marge.
+    - cron: '17 6 * * *'     # 6:17 UTC — niet op het hele uur, want daar staat
+                             # de rij bij GitHub het langst (en toch liep hij
+                             # vijf tot zeven uur later)
   workflow_dispatch:
 
 jobs:
